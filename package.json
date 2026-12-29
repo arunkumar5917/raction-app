@@ -1,0 +1,111 @@
+{
+  "name": "ration-store",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ration Store Stock Management System for Android and Desktop",
+  "author": "Ration Store",
+  "license": "UNLICENSED",
+  "main": "desktop/main.js",
+  "scripts": {
+    "web:build": "node scripts/build-web.mjs",
+    "android:build": "node scripts/build-android.mjs",
+    "desktop:start": "npm run web:build && electron .",
+    "desktop:pack": "npm run web:build && electron-builder --dir",
+    "desktop:dist": "npm run web:build && electron-builder --mac",
+    "desktop:dist:win": "npm run web:build && electron-builder --win",
+    "desktop:dist:linux": "npm run web:build && electron-builder --linux",
+    "install:serve": "node scripts/serve-install.mjs",
+    "server": "python3 server.py"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.rationstore.desktop",
+    "productName": "Ration Store",
+    "copyright": "Copyright © 2026 Ration Store",
+    "directories": {
+      "output": "dist/desktop",
+      "buildResources": "build"
+    },
+    "files": [
+      "index.html",
+      "app.js",
+      "styles.css",
+      "icons/**/*",
+      "desktop/**/*",
+      "package.json",
+      "!node_modules/**/*",
+      "!android/**/*",
+      "!www/**/*",
+      "!dist/**/*"
+    ],
+    "asar": true,
+    "electronDist": "node_modules/electron/dist",
+    "mac": {
+      "category": "public.app-category.finance",
+      "icon": "build/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "dmg": {
+      "title": "Ration Store ${version}",
+      "window": {
+        "width": 560,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 160,
+          "y": 190,
+          "type": "file"
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Ration Store"
+    },
+    "linux": {
+      "icon": "build/icons",
+      "category": "Office",
+      "target": [
+        "AppImage"
+      ]
+    }
+  }
+}

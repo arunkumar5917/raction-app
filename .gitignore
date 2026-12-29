@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Local database (created automatically by server.py / desktop app)
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Node / build output
+node_modules/
+www/
+.build/
+dist/
+*.log
+
+# Android release signing secrets (keep a private backup of these!)
+android/keystore/
+android/keystore.properties
+
+# OS
+.DS_Store
